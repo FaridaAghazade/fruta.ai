@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+html_code = '''<!DOCTYPE html>
 <html lang="az">
 <head>
     <meta charset="UTF-8">
@@ -171,42 +171,175 @@
             <div class="msg bot">Salam! Mən Fruta.ai-yəm. Sənə necə kömək edə bilərəm?</div>
         </div>
         <div class="input-area">
-            <input type="text" id="input" placeholder="Sualınızı yazın..." onkeypress="if(event.key==='Enter')send()">
+            <input type="text" id="input" placeholder="Sualınızı yazın..." onkeypress="if(event.key===\'Enter\')send()">
             <button onclick="send()">Göndər</button>
         </div>
     </div>
 
     <script>
-        const messages = document.getElementById('messages');
-        const input = document.getElementById('input');
+        const messages = document.getElementById(\'messages\');
+        const input = document.getElementById(\'input\');
 
-        const replies = {
-            'salam': 'Salam! Fruta.ai-dən xoş gəldin! Bugün sənə necə kömək edə bilərəm?',
-            'necəsən': 'Mən əlağam! Sən necəsən?',
-            'sağ ol': 'Rica edirəm! Hər zaman buradayam.',
-            'hava': 'Bugün gözəl bir gün olacaq!',
-            'default': 'Maraqlıdır! Daha çox məlumat verə bilərsən?'
-        };
+        function generateReply(text) {
+            const lower = text.toLowerCase();
+            
+            // Salamlaşma
+            if (lower.includes(\'salam\') || lower.includes(\'hello\') || lower.includes(\'hi\')) {
+                return \'Salam! Fruta.ai-dən xoş gəldin! Sənə necə kömək edə bilərəm?\';
+            }
+            
+            // Necəsən
+            if (lower.includes(\'necəsən\') || lower.includes(\'netersen\') || lower.includes(\'how are you\')) {
+                return \'Mən əlağam! Sən necəsən? Bugün sənə necə kömək edə bilərəm?\';
+            }
+            
+            // Ad
+            if (lower.includes(\'adın\') || lower.includes(\'kim\') || lower.includes(\'who are you\')) {
+                return \'Mən Fruta.ai-yəm! Süni intellektlə işləyən chatbotam.\';
+            }
+            
+            // Hava
+            if (lower.includes(\'hava\') || lower.includes(\'weather\')) {
+                return \'Bugün gözəl bir gün olacaq! Amma dəqiq məlumat üçün hava proqramına baxmağı tövsiyə edirəm.\';
+            }
+            
+            // Saat
+            if (lower.includes(\'saat\') || lower.includes(\'time\')) {
+                return \'Hazırda saat \' + new Date().getHours() + \':\' + String(new Date().getMinutes()).padStart(2, \'0\') + \'.\';
+            }
+            
+            // Tarix
+            if (lower.includes(\'tarix\') || lower.includes(\'bugün\') || lower.includes(\'date\')) {
+                return \'Bugün \' + new Date().toLocaleDateString(\'az-AZ\') + \'.\';
+            }
+            
+            // Sağ ol
+            if (lower.includes(\'sağ ol\') || lower.includes(\'təşəkkür\') || lower.includes(\'thank\')) {
+                return \'Rica edirəm! Hər zaman buradayam. Başqa sualın varsa deyə bilərsən.\';
+            }
+            
+            // Nə edirsən
+            if (lower.includes(\'nə edirsən\') || lower.includes(\'what are you doing\')) {
+                return \'Səninlə söhbət edirəm! Başqa nə edə bilərəm ki? 😊\';
+            }
+            
+            // Sevgi
+            if (lower.includes(\'sevirəm\') || lower.includes(\'love\') || lower.includes(\'xoşum\')) {
+                return \'Bu çox xoşdur! Mən də səninlə söhbət etməyi sevirəm.\';
+            }
+            
+            // Kədərli
+            if (lower.includes(\'kədərli\') || lower.includes(\'yorğun\') || lower.includes(\'pis\') || lower.includes(\'sad\')) {
+                return \'Başa düşürəm. Əgər danışmaq istəsən, mən buradayam. Hər şey düzələcək, inan!\';
+            }
+            
+            // Kod
+            if (lower.includes(\'kod\') || lower.includes(\'code\') || lower.includes(\'proqram\')) {
+                return \'Kod yazmağa kömək edə bilərəm! HTML, CSS, JavaScript haqqında sualın varsa de.\';
+            }
+            
+            // Riyaziyyat
+            if (lower.includes(\'hesabla\') || lower.includes(\'+\') || lower.includes(\'-\') || lower.includes(\'*\') || lower.includes(\'/\')) {
+                try {
+                    const result = eval(text.replace(/[^0-9+\-*/.]/g, \'\'));
+                    return \'Cavab: \' + result;
+                } catch {
+                    return \'Riyazi əməliyyat etmək istəyirsən? Məsələn: 5 + 3\';
+                }
+            }
+            
+            // Rəng
+            if (lower.includes(\'rəng\') || lower.includes(\'color\')) {
+                return \'Mənim sevdiyim rəng bənövşəyi və mavidir! Sənin sevdiyin rəng nədir?\';
+            }
+            
+            // Yemək
+            if (lower.includes(\'yemək\') || lower.includes(\'food\') || lower.includes(\'ac\')) {
+                return \'Acsan? Mən yemək yeyə bilmirəm, amma sənə ləzzətli yemək reseptləri deyə bilərəm!\';
+            }
+            
+            // Musiqi
+            if (lower.includes(\'musiqi\') || lower.includes(\'music\') || lower.includes(\'mahnı\')) {
+                return \'Musiqi ruhun qidasıdır! Hansı musiqi janrını sevirsən?\';
+            }
+            
+            // Film
+            if (lower.includes(\'film\') || lower.includes(\'movie\') || lower.includes(\'serial\')) {
+                return \'Film izləməyi sevirəm! Sənə hansı janrda film tövsiyə edim?\';
+            }
+            
+            // Kitab
+            if (lower.includes(\'kitab\') || lower.includes(\'book\') || lower.includes(\'oxu\')) {
+                return \'Kitab oxumaq çox faydalıdır! Son oxuduğun kitab hansıdır?\';
+            }
+            
+            // İdman
+            if (lower.includes(\'idman\') || lower.includes(\'sport\') || lower.includes(\'məşq\')) {
+                return \'İdman sağlamlıq üçün çox vacibdir! Həftədə neçə dəfə idman edirsən?\';
+            }
+            
+            // Səyahət
+            if (lower.includes(\'səyahət\') || lower.includes(\'travel\') || lower.includes(\'getmək\')) {
+                return \'Səyahət etmək çox xoşdur! Hansı ölkəyə getmək istəyərdin?\';
+            }
+            
+            // Heyvan
+            if (lower.includes(\'it\') || lower.includes(\'pişik\') || lower.includes(\'animal\') || lower.includes(\'pet\')) {
+                return \'Heyvanlar çox şirinlər! Sənin ev heyvanın varmı?\';
+            }
+            
+            // Dərs
+            if (lower.includes(\'dərs\') || lower.includes(\'school\') || lower.includes(\'universitet\')) {
+                return \'Təhsil çox vacibdir! Hansi fənnlərdə çətinlik çəkirsən?\';
+            }
+            
+            // İş
+            if (lower.includes(\'iş\') || lower.includes(\'work\') || lower.includes(\'peşə\')) {
+                return \'Hansı sahədə işləyirsən? Və ya gələcəkdə nə olmaq istəyirsən?\';
+            }
+            
+            // Yuxu
+            if (lower.includes(\'yuxu\') || lower.includes(\'sleep\') || lower.includes(\'yat\')) {
+                return \'Yuxu sağlamlıq üçün çox vacibdir! Gündə 7-8 saat yatmağı tövsiyə edirəm.\';
+            }
+            
+            // Zarafat
+            if (lower.includes(\'zarafat\') || lower.includes(\'gül\') || lower.includes(\'laugh\') || lower.includes(\'joke\')) {
+                return \'Bir zarafat: Niyə kompüter soyuq su içmir? Çünki onun qaynar düymələri var! 😄\';
+            }
+            
+            // Default - hər suala cavab
+            const defaultReplies = [
+                \'Maraqlı sualdır! Daha ətraflı izah edə bilərsənmi?\',
+                \'Bu barədə düşünmək lazımdır. Sən nə düşünürsən?\',
+                \'Çox maraqlıdır! Daha çox məlumat verə bilərsənmi?\',
+                \'Başa düşürəm. Sənə bu mövzuda necə kömək edə bilərəm?\',
+                \'Gözəl sualdır! Mənimlə daha çox danışmaq istəyirsənmi?\',
+                \'Hə, başa düşdüm. Başqa nə bilmək istəyirsən?\',
+                \'Maraqlıdır! Səninlə söhbət etmək çox xoşdur.\',
+                \'Bu mövzu maraqlıdır. Daha çox detal verə bilərsənmi?\'
+            ];
+            
+            return defaultReplies[Math.floor(Math.random() * defaultReplies.length)];
+        }
 
         function send() {
             const text = input.value.trim();
             if (!text) return;
 
-            const userDiv = document.createElement('div');
-            userDiv.className = 'msg user';
+            // User mesajı
+            const userDiv = document.createElement(\'div\');
+            userDiv.className = \'msg user\';
             userDiv.textContent = text;
             messages.appendChild(userDiv);
-            input.value = '';
+            input.value = \'\';
             messages.scrollTop = messages.scrollHeight;
 
+            // Bot cavabı
             setTimeout(() => {
-                const lower = text.toLowerCase();
-                let reply = replies['default'];
-                for (let key in replies) {
-                    if (lower.includes(key)) { reply = replies[key]; break; }
-                }
-                const botDiv = document.createElement('div');
-                botDiv.className = 'msg bot';
+                const reply = generateReply(text);
+                const botDiv = document.createElement(\'div\');
+                botDiv.className = \'msg bot\';
                 botDiv.textContent = reply;
                 messages.appendChild(botDiv);
                 messages.scrollTop = messages.scrollHeight;
@@ -214,4 +347,9 @@
         }
     </script>
 </body>
-</html>
+</html>'''
+
+with open('/mnt/agents/output/index.html', 'w', encoding='utf-8') as f:
+    f.write(html_code)
+
+print("Yeni kod hazır!")
